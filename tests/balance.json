@@ -1,0 +1,120 @@
+{
+  "seed": 20261231,
+  "gamesPerSize": 500,
+  "first": {
+    "all": {
+      "games": 1500,
+      "wins": 1500,
+      "avgRolls": 304.849,
+      "selected": {
+        "rolls": 153004,
+        "sixes": 24128,
+        "sixPct": 15.77,
+        "tripleOrLongerRuns": 0,
+        "gamesWithBurstPct": 0,
+        "maxRun": 2,
+        "tokensCaptured": 9676
+      },
+      "opponents": {
+        "rolls": 304269,
+        "sixes": 51405,
+        "sixPct": 16.895,
+        "tripleOrLongerRuns": 0,
+        "gamesWithBurstPct": 0,
+        "maxRun": 2,
+        "tokensCaptured": 13237
+      },
+      "selectedCapturedOpponentPct": 97.4,
+      "opponentCapturedSelectedPct": 90.733,
+      "opponentEverAheadPct": 94.933,
+      "meanClosestOpponentProgressPct": 83.326,
+      "closestAtLeast90Pct": 45.733
+    },
+    "bySeats": {
+      "2": {
+        "games": 500,
+        "wins": 500,
+        "avgRolls": 174.618,
+        "selected": {
+          "rolls": 44051,
+          "sixes": 6776,
+          "sixPct": 15.382,
+          "tripleOrLongerRuns": 0,
+          "gamesWithBurstPct": 0,
+          "maxRun": 2,
+          "tokensCaptured": 1203
+        },
+        "opponents": {
+          "rolls": 43258,
+          "sixes": 7265,
+          "sixPct": 16.795,
+          "tripleOrLongerRuns": 0,
+          "gamesWithBurstPct": 0,
+          "maxRun": 2,
+          "tokensCaptured": 800
+        },
+        "selectedCapturedOpponentPct": 92.6,
+        "opponentCapturedSelectedPct": 78.6,
+        "opponentEverAheadPct": 89,
+        "meanClosestOpponentProgressPct": 83.046,
+        "closestAtLeast90Pct": 49.2
+      },
+      "3": {
+        "games": 500,
+        "wins": 500,
+        "avgRolls": 296.38,
+        "selected": {
+          "rolls": 50726,
+          "sixes": 8008,
+          "sixPct": 15.787,
+          "tripleOrLongerRuns": 0,
+          "gamesWithBurstPct": 0,
+          "maxRun": 2,
+          "tokensCaptured": 3038
+        },
+        "opponents": {
+          "rolls": 97464,
+          "sixes": 16458,
+          "sixPct": 16.886,
+          "tripleOrLongerRuns": 0,
+          "gamesWithBurstPct": 0,
+          "maxRun": 2,
+          "tokensCaptured": 3617
+        },
+        "selectedCapturedOpponentPct": 99.8,
+        "opponentCapturedSelectedPct": 94.4,
+        "opponentEverAheadPct": 96.4,
+        "meanClosestOpponentProgressPct": 85.666,
+        "closestAtLeast90Pct": 50.6
+      },
+      "4": {
+        "games": 500,
+        "wins": 500,
+        "avgRolls": 443.548,
+        "selected": {
+          "rolls": 58227,
+          "sixes": 9344,
+          "sixPct": 16.048,
+          "tripleOrLongerRuns": 0,
+          "gamesWithBurstPct": 0,
+          "maxRun": 2,
+          "tokensCaptured": 5435
+        },
+        "opponents": {
+          "rolls": 163547,
+          "sixes": 27682,
+          "sixPct": 16.926,
+          "tripleOrLongerRuns": 0,
+          "gamesWithBurstPct": 0,
+          "maxRun": 2,
+          "tokensCaptured": 8820
+        },
+        "selectedCapturedOpponentPct": 99.8,
+        "opponentCapturedSelectedPct": 99.2,
+        "opponentEverAheadPct": 99.4,
+        "meanClosestOpponentProgressPct": 81.266,
+        "closestAtLeast90Pct": 37.4
+      }
+    }
+  }
+}

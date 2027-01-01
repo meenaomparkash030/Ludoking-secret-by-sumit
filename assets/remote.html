@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ludo Remote</title>
+<style>body{font:18px system-ui;background:#14264a;color:#fff;text-align:center;margin:16px}input,button{font:inherit;padding:16px;margin:5px;border:0;border-radius:10px}button{min-width:80px}button:disabled{opacity:.35}</style>
+<input id="p" inputmode="numeric" maxlength="6" placeholder="PIN">
+<h3 id="s">PIN dalo</h3><div id="d"></div><button id="f">Normal roll</button><div id="t"></div><hr><div id="x"></div><pre id="log"></pre>
+<script>
+const $=i=>document.getElementById(i);
+function button(box,text,a,v){const b=document.createElement('button');b.textContent=text;b.onclick=()=>send(a,v);$(box).append(b)}
+for(let n=1;n<=6;n++)button('d',n,1,n);
+for(let n=0;n<4;n++)button('t','Goti '+(n+1),2,n);
+$('f').onclick=()=>send(1,0);
+for(let n=0;n<=6;n++)button('x',n?'Fix '+n:'Fix off',3,n);
+button('x','Auto move',4,0);button('x','Skip turn',5,0);button('x','Restart',6,0);
+let last='';
+async function send(a,v){
+ const pin=$('p').value;if(pin.length!==6)return;
+ try{
+  const r=await(await fetch('/cmd?pin='+pin+'&a='+a+'&v='+v)).json();
+  if(r.error){$('s').textContent=r.error;$('p').value='';return}
+  $('s').textContent=r.stage==='off'?'Game band hai':r.turn+' ki baari, dice '+r.die;
+  if(r.stage!=='off')$('s').textContent+=(r.fixed?', fixed '+r.fixed:'')+(r.auto?', auto ON':'');
+  if($('s').textContent!==last){last=$('s').textContent;$('log').textContent=(new Date().toLocaleTimeString()+' '+last+'\n'+$('log').textContent).slice(0,600)}
+  for(const b of document.querySelectorAll('#d button,#f'))b.disabled=r.stage!=='ready';
+  [...$('t').children].forEach((b,i)=>b.disabled=!r.moves.includes(i));
+ }catch(e){$('s').textContent='Connection nahi hai'}
+}
+setInterval(()=>send(0,0),800);
+</script>
