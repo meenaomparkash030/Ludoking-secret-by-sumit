@@ -1,4 +1,3 @@
-
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -13,14 +12,25 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          Expand-Archive lucky-ludo-secret-mode.zip -DestinationPath src
+          # Find the project: any zip in the repo (any name or folder), or already-extracted files
+          $i = 0
+          Get-ChildItem -Recurse -File -Filter *.zip | ForEach-Object { $i++; Expand-Archive -LiteralPath $_.FullName -DestinationPath "src\$i" -Force }
+          $found = @(Get-ChildItem -Recurse -File -Filter build.ps1 | Where-Object { Test-Path (Join-Path $_.DirectoryName 'assets\remote.html') })
+          if ($found.Count -eq 0) {
+            Write-Host 'Repo me ye files hain:'
+            git ls-files
+            throw 'Nayi lucky-ludo-secret-mode.zip repo me nahi mili. Use upload karke commit karo.'
+          }
+          $proj = $found[0].DirectoryName
+          Write-Host "Project: $proj"
           if (!(Test-Path "$env:ANDROID_HOME\platforms\android-35\android.jar") -or !(Test-Path "$env:ANDROID_HOME\build-tools\35.0.0\aapt2.exe")) {
             $sdk = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools\*\bin\sdkmanager.bat" | Select-Object -First 1
             ("y`n" * 20) | & $sdk.FullName "platforms;android-35" "build-tools;35.0.0"
           }
-          ./src/lucky-ludo-1.1.1/build.ps1
+          & "$proj\build.ps1"
+          Copy-Item "$proj\build\Ludo-Offline.apk" "$env:GITHUB_WORKSPACE\Ludo-Offline.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Ludo-APK
-          path: src/lucky-ludo-1.1.1/build/Ludo-Offline.apk
+          path: Ludo-Offline.apk
           if-no-files-found: error
