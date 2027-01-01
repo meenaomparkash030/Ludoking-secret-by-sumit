@@ -1,40 +1,26 @@
 
-name: Build Lucky Ludo APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-
+name: Build APK
+on: [push, workflow_dispatch]
 jobs:
-  build:
+  apk:
     runs-on: windows-latest
-
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android packages
+      - name: Build
         shell: pwsh
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Build APK
-        shell: pwsh
-        run: |
-          ./build.ps1
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+          Expand-Archive lucky-ludo-secret-mode.zip -DestinationPath src
+          if (!(Test-Path "$env:ANDROID_HOME\platforms\android-35\android.jar") -or !(Test-Path "$env:ANDROID_HOME\build-tools\35.0.0\aapt2.exe")) {
+            $sdk = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools\*\bin\sdkmanager.bat" | Select-Object -First 1
+            ("y`n" * 20) | & $sdk.FullName "platforms;android-35" "build-tools;35.0.0"
+          }
+          ./src/lucky-ludo-1.1.1/build.ps1
+      - uses: actions/upload-artifact@v4
         with:
-          name: Lucky-Ludo-APK
-          path: build/Ludo-Offline.apk
+          name: Ludo-APK
+          path: src/lucky-ludo-1.1.1/build/Ludo-Offline.apk
+          if-no-files-found: error
